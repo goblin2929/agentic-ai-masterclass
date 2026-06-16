@@ -365,7 +365,6 @@
   "(~2.5m) When I asked what's holding you back, the top answer was no time, almost half of you. The more useful finding sits underneath it. Asked a different way, 52% of you said you have no clear playbook for what to adopt first, and 40% said you don't know what good even looks like. Look at the trust and on-brand worries on this slide. They trace straight back to those two answers. If you can't define what good is, you review every output by hand, and that is where your time actually goes. So I'll be direct about the diagnosis. The blocker you feel is time. The cause is that good was never defined, and nothing told you what to build first. Fix those two, and most of the rest follows. Which is exactly what you asked today to be.",
   "(~1.5m) I also asked what would make this afternoon worth your time, and the ranking was clear. The top request, by a wide margin, was a hands-on build: over half of you put it first. Then live demos on real marketing tasks, then real case studies. The message I took is that you want to be shown and to build, not lectured on vocabulary, so most of today is demos and a build you do yourselves. And notice the demos map onto the exact work you said you'd most like to hand off: strategy synthesis, turning data into a story, reporting to execs. We built the day around your answers.",
   "(~2m) So here's what you walk out with by six, five concrete outcomes, each one answering something you told me, mapped on the right. One: a shared definition of good you can hand to AI, plus a way to make it enforce that definition, so you stop reviewing every line by hand. Two: the judgment to redesign a workflow, to break a task into steps and decide what each step should run on, a tool, a person, or an agent, and in what mix. The valuable skill is knowing when an agentic workflow fits and which tool to reach for, not hand-building it. Three: you'll see it work, live, on real marketing tasks. Four: you'll build one yourself, in this room. Five: you'll keep control, with agents that work alongside you behind guardrails. Before the how, I want to name why this matters for your role.",
-  "(~2m) Because the job itself is shifting underneath us. Look at the number: marketing engineer and growth-engineering roles are up 205% year over year on LinkedIn, over three thousand live listings right now. The distinction on this slide is the one to sit with. The traditional marketer strategises, executes and reports by hand, with off-the-shelf tools. That's execution. The marketing engineer builds the systems and agents that make every go-to-market function faster, pairing a little technical fluency with marketing judgment. That's orchestration. Emily Kramer, who ran marketing at Asana, put it well: with tools you're the operator; with agents you're the manager. Today is about that move from operator to manager. And it starts with why AI feels unreliable until you change how you feed it.",
   "(~2.5m) This is the before: AI with no context engineering at all. The clearest way I can describe it is the film 50 First Dates, where the character wakes up every morning remembering nothing and you have to reintroduce yourself from scratch. That's a fresh chat window. With no memory and no link to your business, it fails you in four specific ways. It guesses: with no live facts or business rules to lean on, it fills the gaps from its broad training data, and it sounds confident while it does. It misses your situation: even when the right answer exists, the documents, records and history were never put in front of it, so you get the old garbage-in, garbage-out. It loses the middle: paste in a long document and it tends to fixate on the start and the end, so the one point buried in the middle quietly gets dropped. And it can't act: it has no safe way into your calendar, your database, your analytics, because it was never given the tools or the limits to work through them. Everything in the next section fixes each of those four. That's context engineering.",
   "(~3m) One framing before the demos, because it'll save you a lot of confusion. There are three modes of working with AI, and the whole skill is knowing which one to reach for. The first is automation: you wire a flow once and the machine runs it the same way every time. Predictable, auditable, ideal for high-volume work, like a booked meeting automatically creating a deal and a follow-up sequence. The second is augmentation: you do the work with AI in the loop, prompting and reviewing every turn. That's your co-pilot for drafting and thinking, and it's where most of you live today. The third is agency: you configure the AI to work independently, you set the rules and it decides the steps. Automation runs the predictable. Augmentation sharpens you in the moment. Agency does the work when you're not there. Today we open up that third mode, and to do that you need to know which doorway into the AI you're using.",
   "(~3m) For agentic work there are three interfaces to the same underlying intelligence: same brain, different access to your world. Claude.ai is the smart colleague in a chat window, good for thinking, writing and quick turns, but it only sees what you paste in. Cowork is a delegated assistant working in a sandbox on your computer; it browses, handles files and runs longer tasks, and for most of you it covers about eighty percent of daily work. Claude Code is the agentic system you build with: full access to your files, your version history, your tools, which is how teams build reusable systems they share. The rule of thumb: if a tool offers an open connection, Code plugs straight into it; if it locks that down, you reach for the browser. You already have Cowork. Today is about where it stops and what's on the other side. Let me show you the browser piece first.",
@@ -414,7 +413,8 @@
   "(~3m) Everything you've seen today, the demos, the skills, the agents, the briefing file, the learning loop, runs on six principles I actually use, and I want to leave them with you. Here are the first three. Treat corrections as permanent, not per-session: catch a mistake, write it to a file, and it never repeats; most people re-explain the same preference fifty times, I wrote each one once, and that's the difference between a toy and a tool. Encode your taste as code, not vibes: I don't hope for on-brand output, an automatic check enforces it on every draft, so the machine holds my standard even when the model drifts. Layer your context: global, then client, then the specific work, with the nearest layer winning. Three more.",
   "(~3m) Principles four through six. Promote a procedure into a skill the moment you do it twice: my audit, my monthly report, my proposal flow all began as manual work, then froze into a skill with a built-in check; anything you've done the same way twice should be a saved command, not a fresh conversation. Delegate to specialists, not one generalist: I have one agent for my LinkedIn voice, one for deep strategy, one for diagnosing growth problems, because a focused specialist beats a generalist, the same reason you hire a copywriter rather than ask your accountant to write copy. And make it work when you're not there: schedule the recurring eighty percent to run on its own, so you're only pinged on what's genuinely new. Start with the first one on Monday and let the rest grow from there. Which raises the obvious question: where do you start?",
   "(~1m) That's the afternoon. We went from AI as an assistant you prompt one question at a time, to the system that runs your operations: same intelligence, a bigger operating system around it. Thank you for your attention, and for your honesty in the survey. Now go build something. I'll stay on for questions, and the details to follow up are on the screen.",
-  "(~2m) A quick distinction that clears up a lot of confusion. The briefing file tells the AI how to behave. This settings file tells the program how to run, the parts the system enforces rather than the model deciding. You won't touch it often, so don't read every line; just see the shape. It sets how the AI shows up: effort level, theme, voice. It sets permissions: which actions are allowed to run without asking you each time. And the important part, the automatic scripts that fire on events, which is the system enforcing your rules without you in the room. This file is the wiring. You edit it rarely, but it's what lets the system run itself. Now we pivot to the single concept behind almost every frustration you've had with AI."
+  "(~2m) A quick distinction that clears up a lot of confusion. The briefing file tells the AI how to behave. This settings file tells the program how to run, the parts the system enforces rather than the model deciding. You won't touch it often, so don't read every line; just see the shape. It sets how the AI shows up: effort level, theme, voice. It sets permissions: which actions are allowed to run without asking you each time. And the important part, the automatic scripts that fire on events, which is the system enforcing your rules without you in the room. This file is the wiring. You edit it rarely, but it's what lets the system run itself. Now we pivot to the single concept behind almost every frustration you've had with AI.",
+  "(~2m) Because the job itself is shifting underneath us. Look at the number: marketing engineer and growth-engineering roles are up 205% year over year on LinkedIn, over three thousand live listings right now. The distinction on this slide is the one to sit with. The traditional marketer strategises, executes and reports by hand, with off-the-shelf tools. That's execution. The marketing engineer builds the systems and agents that make every go-to-market function faster, pairing a little technical fluency with marketing judgment. That's orchestration. Emily Kramer, who ran marketing at Asana, put it well: with tools you're the operator; with agents you're the manager. Today is about that move from operator to manager. And it starts with why AI feels unreliable until you change how you feed it."
 ]
 </script>
 
@@ -581,52 +581,7 @@
     <div class="foot"><div>Novastacks AI × TMS Marketing Society</div><div>04 / Opener</div></div>
   </section>
   <!-- ROLE HAS CHANGED — moved into opening arc -->
-<section data-screen-label="02 Role has changed" class="slide">
-    <div class="body gap-sm">
-      <div class="t-title">The marketing functions start changing too.</div>
-
-      <div style="margin-top:18px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;">
-        <span style="font-family:'Instrument Serif',serif;font-size:64px;line-height:1;color:var(--accent);letter-spacing:-.02em;">+205%</span>
-        <span class="t-body" style="font-size:22px;line-height:1.3;color:var(--ink-2);max-width:1150px;">YoY growth in Marketing Engineer &amp; GTM roles open on LinkedIn — 3,000+ live listings.</span>
-      </div>
-
-      <div class="flex-row gap-md" style="margin-top:28px;align-items:stretch;">
-        <!-- LHS · Traditional marketer -->
-        <div class="grow" style="padding:36px 40px;background:var(--paper-2);border-left:4px solid var(--muted);">
-          <div style="display:inline-block;padding:4px 14px;background:var(--muted);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;">Execution</div>
-          <div class="t-title-sm" style="font-size:38px;line-height:1.1;margin-bottom:18px;color:var(--muted);">Traditional marketer.</div>
-          <div class="t-body" style="line-height:1.5;font-size:24px;color:var(--ink-2);">
-            A traditional marketer manually strategises, executes, and reports on campaigns — running each step by hand with off-the-shelf tools.
-          </div>
-        </div>
-
-        <!-- VS -->
-        <div style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 6px;">
-          <div style="font-family:'Instrument Serif',serif;font-size:96px;font-style:italic;color:var(--accent);line-height:1;letter-spacing:-.02em;">vs</div>
-        </div>
-
-        <!-- RHS · Marketing engineer -->
-        <div class="grow" style="padding:36px 40px;background:var(--paper-2);border-left:4px solid var(--accent);">
-          <div style="display:inline-block;padding:4px 14px;background:var(--accent);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;">Orchestration</div>
-          <div class="t-title-sm" style="font-size:38px;line-height:1.1;margin-bottom:18px;color:var(--accent);">Marketing engineer.</div>
-          <div class="t-body" style="line-height:1.5;font-size:24px;">
-            A marketing engineer builds the systems, agents, and automations that make every GTM function faster — combining coding, APIs, and system architecture with marketing judgment.
-          </div>
-        </div>
-      </div>
-
-      <div style="margin-top:34px;padding:20px 30px;border-left:3px solid var(--accent);background:var(--paper-2);max-width:1700px;">
-        <div class="t-body" style="font-family:'Instrument Serif',serif;font-style:italic;font-size:32px;line-height:1.3;">
-          "With tools, you are the operator. With agents, you are the manager." &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:18px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-left:8px;">Emily Kramer · ex-VP Marketing, Asana</span>
-        </div>
-      </div>
-    </div>
-    <div class="foot"><div></div><div></div></div>
-  </section>
-
-
-  <!-- AI WITHOUT CONTEXT ENGINEERING -->
-  <section data-screen-label="04a AI without context" class="slide dark">
+<section data-screen-label="04a AI without context" class="slide dark">
     <div class="chrome"><div class="left"><span><span class="dot"></span>The problem</span><span>Why context engineering</span></div><div>The before</div></div>
     <div class="body" style="align-items:center;justify-content:center;text-align:center;">
       <div class="t-title" style="color:var(--paper);max-width:1500px;">AI without context engineering?</div>
@@ -1297,7 +1252,7 @@
 │
 └─ <span class="c">~/novastacks/CLAUDE.md</span>            <span class="mt">← the business · voice + brand rules</span>
    ├─ <span class="c">company/CLAUDE.md</span>              <span class="mt">← content register</span>
-   ├─ <span class="c">clients/acme-logistics/CLAUDE.md</span> <span class="mt">← client facts · GA4 id · competitors</span>
+   ├─ <span class="c">clients/acme-logistics/CLAUDE.md</span>    <span class="mt">← client facts · GA4 id · competitors</span>
    │   └─ <span class="c">content-production/CLAUDE.md</span> <span class="mt">← workstream specifics</span>
    └─ <span class="c">prospects/…/CLAUDE.md</span>          <span class="mt">← 24 prospects, one each</span></pre>
         <div style="max-width:480px;color:var(--paper);flex-shrink:0;">
@@ -1330,8 +1285,8 @@ Never dump artifacts in $HOME.</pre>
           <div class="t-small">Overview · brand voice · data sources &amp; IDs · file conventions.</div>
           <pre class="mini-pre">Client: Acme Logistics (freight SaaS)
 GA4: properties/XXXXXXXXX
-Analytics gotcha: a key metric
-  double-counts → use the right field.</pre>
+A key metric double-counts →
+  use the right field for totals.</pre>
         </div>
       </div>
       <div class="rec" style="grid-template-columns:1fr 1fr 1fr 1fr;margin-top:20px;">
@@ -2460,6 +2415,52 @@ Analytics gotcha: a key metric
     </div>
     <div class="foot"><div></div><div></div></div>
   </section>
+<section data-screen-label="02 Role has changed" class="slide">
+    <div class="body gap-sm">
+      <div class="t-title">The marketing functions start changing too.</div>
+
+      <div style="margin-top:18px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;">
+        <span style="font-family:'Instrument Serif',serif;font-size:64px;line-height:1;color:var(--accent);letter-spacing:-.02em;">+205%</span>
+        <span class="t-body" style="font-size:22px;line-height:1.3;color:var(--ink-2);max-width:1150px;">YoY growth in Marketing Engineer &amp; GTM roles open on LinkedIn — 3,000+ live listings.</span>
+      </div>
+
+      <div class="flex-row gap-md" style="margin-top:28px;align-items:stretch;">
+        <!-- LHS · Traditional marketer -->
+        <div class="grow" style="padding:36px 40px;background:var(--paper-2);border-left:4px solid var(--muted);">
+          <div style="display:inline-block;padding:4px 14px;background:var(--muted);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;">Execution</div>
+          <div class="t-title-sm" style="font-size:38px;line-height:1.1;margin-bottom:18px;color:var(--muted);">Traditional marketer.</div>
+          <div class="t-body" style="line-height:1.5;font-size:24px;color:var(--ink-2);">
+            A traditional marketer manually strategises, executes, and reports on campaigns — running each step by hand with off-the-shelf tools.
+          </div>
+        </div>
+
+        <!-- VS -->
+        <div style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:0 6px;">
+          <div style="font-family:'Instrument Serif',serif;font-size:96px;font-style:italic;color:var(--accent);line-height:1;letter-spacing:-.02em;">vs</div>
+        </div>
+
+        <!-- RHS · Marketing engineer -->
+        <div class="grow" style="padding:36px 40px;background:var(--paper-2);border-left:4px solid var(--accent);">
+          <div style="display:inline-block;padding:4px 14px;background:var(--accent);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;">Orchestration</div>
+          <div class="t-title-sm" style="font-size:38px;line-height:1.1;margin-bottom:18px;color:var(--accent);">Marketing engineer.</div>
+          <div class="t-body" style="line-height:1.5;font-size:24px;">
+            A marketing engineer builds the systems, agents, and automations that make every GTM function faster — combining coding, APIs, and system architecture with marketing judgment.
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:34px;padding:20px 30px;border-left:3px solid var(--accent);background:var(--paper-2);max-width:1700px;">
+        <div class="t-body" style="font-family:'Instrument Serif',serif;font-style:italic;font-size:32px;line-height:1.3;">
+          "With tools, you are the operator. With agents, you are the manager." &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:18px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-left:8px;">Emily Kramer · ex-VP Marketing, Asana</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><div></div><div></div></div>
+  </section>
+
+
+  <!-- AI WITHOUT CONTEXT ENGINEERING -->
+  
 
 
 
