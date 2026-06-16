@@ -1,0 +1,251 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TMS Agentic AI Masterclass — Presenter View (live)</title>
+<style id="pvchrome">
+  html,body{margin:0;background:#0e0c09;color:#f3efe6;font-family:'IBM Plex Sans',system-ui,sans-serif;height:100%;overflow:hidden}
+  *{box-sizing:border-box}
+  .pv-top{display:flex;align-items:center;gap:18px;padding:8px 16px;background:#17140f;border-bottom:1px solid #2a261f;height:58px}
+  .pv-top .clock{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:26px;font-weight:600;letter-spacing:.02em}
+  .pv-sec{flex:1;min-width:0}
+  .pv-sec .nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pv-bar{height:7px;border-radius:4px;background:#2a261f;margin-top:5px;overflow:hidden}
+  .pv-bar i{display:block;height:100%;width:0;background:#2f6b5e;transition:width .3s}
+  .pv-bar.over i{background:#d8442a}
+  .pv-secT{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;color:#cdb8ad;white-space:nowrap}
+  .pv-btn{background:#2a261f;border:1px solid #3a352c;color:#f3efe6;border-radius:7px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:'IBM Plex Mono',ui-monospace,monospace}
+  .pv-btn:hover{background:#3a352c}
+  .pv-count{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px;color:#8c8378;white-space:nowrap}
+  .pv-main{display:grid;grid-template-columns:1.05fr .95fr;gap:0;height:calc(100% - 58px - 92px)}
+  .pv-left{background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;border-right:1px solid #2a261f}
+  .pv-stage{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none;background:#000}
+  .pv-stage iframe{position:absolute;inset:0;width:1920px;height:1080px;border:0;pointer-events:none}
+  .pv-right{padding:16px 20px;overflow-y:auto}
+  .pv-badge{display:inline-block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:#0e0c09;background:#e8a08c;border-radius:5px;padding:3px 9px;font-weight:600}
+  .pv-stitle{font-size:13px;color:#8c8378;margin:10px 0 2px;font-family:'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+  .pv-cue{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:14px;color:#cdb8ad;margin:2px 0 6px}
+  .pv-notes{font-size:32px;line-height:1.5}
+  .pv-notes p{margin:8px 0}
+  .pv-notes b{color:#e8a08c}
+  .pv-notes i{color:#cdb8ad;font-style:italic}
+  .pv-empty{font-style:italic;color:#6f675b}
+  .pv-next{height:92px;background:#17140f;border-top:1px solid #2a261f;display:flex;align-items:center;gap:14px;padding:8px 16px}
+  .pv-nextlabel{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:#8c8378;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+  .pv-thumbwrap{width:135px;height:76px;flex:none;background:#000;overflow:hidden;border-radius:5px;position:relative;border:1px solid #2a261f}
+  .pv-thumb{position:absolute;top:0;left:0;width:1920px;height:1080px;transform:scale(.0703125);transform-origin:top left;background:#000}
+  .pv-thumb iframe{position:absolute;inset:0;width:1920px;height:1080px;border:0;pointer-events:none}
+  .pv-nexttxt .t{font-size:15px;font-weight:600}
+  .pv-nexttxt .s{font-size:12px;color:#8c8378;font-family:'IBM Plex Mono',ui-monospace,monospace;margin-top:3px}
+  .pv-brk{color:#e8a08c;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;margin-left:auto;padding-right:8px}
+  kbd{background:#2a261f;border:1px solid #3a352c;border-radius:4px;padding:1px 6px;font-size:11px;font-family:'IBM Plex Mono',ui-monospace,monospace}
+  .pv-load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#0e0c09;z-index:50;text-align:center;padding:30px}
+  .pv-load h2{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:16px;color:#cdb8ad;line-height:1.6}
+  .pv-live{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:#2f6b5e;border:1px solid #2f6b5e;border-radius:5px;padding:3px 8px}
+  .pv-warn{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:#d8442a;border:1px solid #d8442a;border-radius:5px;padding:3px 8px}
+  /* audience mode (?audience=1): clean full-screen slide for the projector, no notes/chrome */
+  body.audience .pv-top,body.audience .pv-right,body.audience .pv-next{display:none!important}
+  body.audience .pv-main{grid-template-columns:1fr!important;height:100vh!important}
+  body.audience .pv-left{border:none!important;background:#000}
+  body.audience .pv-load{background:#000}
+</style></head><body>
+<div class="pv-load" id="load"><h2 id="loadmsg">Loading live deck + notes…</h2></div>
+<div class="pv-top">
+  <div class="clock" id="clock">0:00</div>
+  <button class="pv-btn" id="se">▶ Start</button>
+  <div class="pv-sec">
+    <div class="nm" id="secnm">—</div>
+    <div class="pv-bar" id="secbar"><i></i></div>
+  </div>
+  <div class="pv-secT" id="sect">—</div>
+  <button class="pv-btn" id="rs">⟲</button>
+  <span class="pv-live" id="livechip" title="reads the live deck file on every load">● LIVE</span>
+  <button class="pv-btn" id="rl">⟳ reload</button>
+  <button class="pv-btn" id="aud" title="Open a clean full-screen slide window to drag onto the projector — it follows this presenter">⧉ Audience screen</button>
+  <div class="pv-count" id="count">—</div>
+</div>
+<div class="pv-main">
+  <div class="pv-left"><div class="pv-stage" id="stage"><iframe id="curFrame" title="Current slide" scrolling="no"></iframe></div></div>
+  <div class="pv-right">
+    <div><span class="pv-badge" id="badge">—</span> &nbsp;<span id="ttl" style="font-size:13px;color:#cdb8ad"></span></div>
+    <div class="pv-stitle">Speaker notes</div>
+    <div class="pv-cue" id="cue"></div>
+    <div class="pv-notes" id="notes"></div>
+  </div>
+</div>
+<div class="pv-next">
+  <div class="pv-nextlabel">NEXT</div>
+  <div class="pv-thumbwrap"><div class="pv-thumb" id="thumb"><iframe id="nextFrame" title="Next slide" scrolling="no"></iframe></div></div>
+  <div class="pv-nexttxt"><div class="t" id="ntxt">—</div><div class="s" id="nsec"></div></div>
+  <div class="pv-brk" id="brk"></div>
+  <div style="margin-left:auto;color:#6f675b;font-size:12px">◀ ▶ / Space navigate · <kbd>R</kbd> reload · <kbd>F</kbd> deck · <kbd>S</kbd> timer</div>
+</div>
+<script>
+const DECK_URL='index.html';
+const $=id=>document.getElementById(id);
+// ── presenter↔projector sync ──
+const AUDIENCE=new URLSearchParams(location.search).has('audience');
+const CH=('BroadcastChannel' in window)?new BroadcastChannel('agentic-ai-masterclass-deck'):null;
+if(AUDIENCE) document.body.classList.add('audience');
+
+// ── Run-of-show: section map for the progress bar / budgets / break marker.
+//    Boundaries are by 1-based slide number (inclusive). Easy to edit after a deck cleanup.
+//    [name, firstSlide, lastSlide, minutes, breakAfter]
+const SECTIONS=[
+  ['Opening · Survey · Why agentic',   1, 10, 22, false],
+  ['Harnesses · Tools · Demos',        11, 21, 32, false],
+  ['Fundamentals · Layer 1 Rules&Context', 22, 30, 22, false],
+  ['Layer 2 · Skills & Agents',        31, 40, 22, false],
+  ['Build · Break · Showcase',         41, 44, 45, true ],
+  ['Context window · Quality · Close', 45, 99, 35, false],
+];
+const QA_MINS=20; // Q&A budget shown after the last section's slides (no slides of its own)
+function sectionFor(n1){ // n1 = 1-based slide number
+  for(const s of SECTIONS){ if(n1>=s[1] && n1<=s[2]) return {name:s[0],mins:s[3],brk:s[4]}; }
+  return {name:'—',mins:0,brk:false};
+}
+
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// notes are flowing prose with an optional leading "(~Nm)" or "[..]" cue line.
+function splitCue(raw){
+  if(!raw) return {cue:'',body:''};
+  const t=raw.trim();
+  const m=t.match(/^\s*([\[(])([^\])]*)[\])]\s*/);
+  if(m){ const body=t.slice(m[0].length).trim(); if(body) return {cue:m[2].trim(),body}; }
+  return {cue:'',body:t};
+}
+function notes2html(raw){
+  const {body}=splitCue(raw);
+  if(!body) return '<p class="pv-empty">— no scripted note for this slide; speak to what is on screen —</p>';
+  let s=esc(body).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*([^*\n]+)\*/g,'<i>$1</i>');
+  return s.split(/\n{2,}|\n/).map(p=>p.trim()).filter(Boolean).map(p=>'<p>'+p+'</p>').join('\n');
+}
+function cueFor(raw){ return splitCue(raw).cue; }
+// "01b2 Claude POV" / "B · The first file" → strip the leading slide-code token for a clean title.
+function cleanLabel(s){
+  s=(s||'').trim();
+  let out=s.replace(/^\d+[a-z]*\d*\s+/i,'').trim();
+  out=out.replace(/^[a-z]{1,2}\d?\s+(?=["“(A-Z])/,'').trim();
+  return out||s;
+}
+
+// ── parse the deck file for labels (order) + the embedded speaker-notes JSON ──
+function parseDeck(html){
+  const dm=html.match(/<deck-stage\b[^>]*>([\s\S]*)<\/deck-stage>/i);
+  const inner=dm?dm[1]:html;
+  const opens=inner.match(/<section\b[^>]*>/gi)||[];
+  const labels=opens.map(tag=>{ const m=tag.match(/data-screen-label="([^"]*)"/i); return m?m[1]:''; });
+  let notes=[];
+  const nm=html.match(/<script[^>]*id="speaker-notes"[^>]*>([\s\S]*?)<\/script>/i);
+  if(nm){ try{ notes=JSON.parse(nm[1]); }catch(e){ notes=[]; } }
+  return {labels,notes};
+}
+
+// ── two live deck iframes (current = big left, next = small thumb), driven via deck-stage ──
+function makeFrame(frame, scaleToBox){
+  let ready=false, pending=null;
+  function ensure(){ if(!frame.getAttribute('src')) frame.setAttribute('src', DECK_URL+'?thumb=1'); }
+  function nav(idx){
+    if(!ready){ pending=idx; ensure(); return; }
+    try{ const ds=frame.contentWindow.document.querySelector('deck-stage');
+      if(ds){ if(typeof ds.goTo==='function') ds.goTo(idx); else if(typeof ds._go==='function') ds._go(idx,'api'); } }catch(e){}
+  }
+  frame.addEventListener('load', ()=>{ ready=true; if(pending!=null){ nav(pending); pending=null; } });
+  ensure();
+  return {nav};
+}
+const curF=makeFrame($('curFrame'));
+const nextF=makeFrame($('nextFrame'));
+// scale the big left stage (1920×1080) to fit its column, like SMU's fit()
+function fit(){ const L=$('stage').parentElement, p=22;
+  const s=Math.min((L.clientWidth-p)/1920,(L.clientHeight-p)/1080);
+  $('stage').style.transform='scale('+s+')'; }
+
+let labels=[], notes=[], i=0, t0=null, running=false, acc=0, secEnter=null, lastSec=null;
+let deckWin=null;
+
+async function load(){
+  $('load').style.display='flex'; $('loadmsg').textContent='Loading live deck + notes…';
+  let html;
+  try{ html=await fetch(DECK_URL+'?'+Date.now()).then(r=>r.text()); }
+  catch(e){
+    $('loadmsg').innerHTML='⚠ Could not read the deck file.<br><br>Open this page over a <b>server</b>, not a file:// path —<br>e.g. <b>http://localhost:8765/presenter.html</b>.<br><br>'+e;
+    return;
+  }
+  const p=parseDeck(html);
+  labels=p.labels; notes=p.notes;
+  // desync guard: deck-stage pairs notes[i] with slide[i] positionally.
+  if(notes.length!==labels.length){
+    const chip=$('livechip'); chip.className='pv-warn';
+    chip.textContent='⚠ '+notes.length+' notes / '+labels.length+' slides';
+    chip.title='Speaker-notes array length does not match slide count — notes are positionally misaligned. Re-stitch the script to the deck.';
+  }
+  i=Math.min(i,Math.max(0,labels.length-1));
+  $('load').style.display='none'; render();
+}
+
+function render(_bcast){
+  if(!labels.length) return;
+  const n1=i+1, total=labels.length;
+  const lbl=cleanLabel(labels[i]);
+  curF.nav(i); fit();
+  $('badge').textContent='#'+n1;
+  $('ttl').textContent=lbl;
+  $('cue').textContent=cueFor(notes[i]||'');
+  $('notes').innerHTML=notes2html(notes[i]||'');
+  const sec=sectionFor(n1);
+  $('secnm').textContent=sec.name+'  ·  '+sec.mins+'m budget';
+  $('count').textContent=n1+' / '+total;
+  // next slide
+  if(i+1<total){
+    nextF.nav(i+1);
+    const nl=cleanLabel(labels[i+1]); const ns=sectionFor(i+2);
+    $('ntxt').textContent='#'+(i+2)+'  '+nl;
+    $('nsec').textContent=ns.name;
+  } else {
+    $('ntxt').textContent='— end of deck · Q&A ('+QA_MINS+'m) —';
+    $('nsec').textContent='';
+  }
+  $('brk').textContent=sec.brk?'⏸ break after this section':'';
+  if(CH && _bcast!==false && !AUDIENCE) CH.postMessage({idx:i});
+}
+function go(d){ i=Math.max(0,Math.min(labels.length-1,i+d)); render(); }
+function goTo(idx){ i=Math.max(0,Math.min(labels.length-1,idx)); render(); }
+
+const fmt=ms=>{const s=Math.floor(ms/1000),m=Math.floor(s/60);return m+':'+String(s%60).padStart(2,'0');};
+setInterval(()=>{
+  if(!labels.length) return;
+  if(running){ $('clock').textContent=fmt(acc+(Date.now()-t0)); }
+  const sec=sectionFor(i+1);
+  if(sec.name!==lastSec){ lastSec=sec.name; secEnter=Date.now(); }
+  if(secEnter==null) secEnter=Date.now();
+  const sp=(Date.now()-secEnter)/1000, budget=(sec.mins||1)*60, pct=Math.min(100,sp/budget*100);
+  $('secbar').querySelector('i').style.width=pct+'%';
+  $('secbar').classList.toggle('over',sp>budget);
+  $('sect').textContent=Math.floor(sp/60)+':'+String(Math.floor(sp%60)).padStart(2,'0')+' / '+sec.mins+':00';
+},250);
+
+$('se').onclick=()=>{ if(running){acc+=Date.now()-t0;running=false;$('se').textContent='▶ Resume';} else {t0=Date.now();running=true;$('se').textContent='⏸ Pause';} };
+$('rs').onclick=()=>{ acc=0;running=false;t0=null;$('se').textContent='▶ Start';$('clock').textContent='0:00';secEnter=Date.now(); };
+$('rl').onclick=load;
+$('aud').onclick=()=>{ deckWin=window.open(location.pathname+'?audience=1','aai-audience','width=1280,height=740'); if(CH) setTimeout(()=>CH.postMessage({idx:i}),1200); };
+
+// BroadcastChannel: presenter drives, audience(s) follow; audience asks for current on open.
+if(CH){ CH.onmessage=e=>{ const d=e.data||{};
+  if(d.req){ if(!AUDIENCE && labels.length) CH.postMessage({idx:i}); return; }
+  if(d.idx!=null && d.idx!==i){ i=d.idx; render(false); } };
+  if(AUDIENCE){ let n=0,t=setInterval(()=>{ CH.postMessage({req:1}); if(++n>6)clearInterval(t); },500); }
+}
+
+addEventListener('keydown',e=>{
+  if(AUDIENCE) return;
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();go(1);}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(-1);}
+  else if(e.key==='Home'){e.preventDefault();goTo(0);}
+  else if(e.key==='End'){e.preventDefault();goTo(labels.length-1);}
+  else if(e.key.toLowerCase()==='s')$('se').click();
+  else if(e.key.toLowerCase()==='r')load();
+  else if(e.key.toLowerCase()==='f')window.open(DECK_URL,'_blank');
+});
+addEventListener('resize',fit);
+load();
+</script></body></html>
